@@ -2,7 +2,11 @@
 
 [Wiki 首页](Home) · [Linux 与 Docker](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
 
-OpenWrt 软件包包含 Rule-Bot Client 核心程序、procd 服务、UCI 配置和 LuCI 管理页面。每台设备只需安装一个与系统版本及架构匹配的 `luci-app-rule-bot-client` 包。
+OpenWrt 软件包包含 Rule-Bot Client 核心程序、procd 服务、UCI 配置和 LuCI 管理页面。本页适用于只有 OpenWrt 设备适合长期运行客户端的用户。
+
+> **部署选择：** 同一套网络通常只需部署一个 Rule-Bot Client。一个 OpenWrt 客户端可以同时连接本机或其他设备上的多个 Mihomo、OpenClash 或 Nikki Controller，不需要在每台路由器和 Linux 主机上重复安装。只有网络相互隔离、单一部署位置无法访问全部 Controller 时，才需要多个客户端。
+
+> **固件升级提醒：** 本项目的 OpenWrt 包只通过 GitHub Releases 发布，不属于 OpenWrt 官方软件源。普通固件升级、Attended Sysupgrade（值守式升级）或 `owut` 都不能保证保留或自动重装它。条件允许时，优先把客户端部署到常驻 Linux、NAS 或其他 Docker 设备；只有 OpenWrt 是唯一合适的常驻设备时，再采用本页方案。
 
 ## 支持范围
 
@@ -124,12 +128,20 @@ apk add --allow-untrusted ./luci-app-rule-bot-client-0.2.0-r1_x86_64.apk
 
 LuCI 的域名导出和备份文件上限均为 4 MiB。恢复时，上传的压缩包本身和解包后的文件总量也都不得超过 4 MiB。输出文件只追加且不会自动过期；接近或超过上限时，先通过 SSH 在受限位置复制和整理数据，再执行备份或固件升级。
 
-配置和持久化数据已列入 sysupgrade 保留清单，但固件升级后仍可能需要重新安装软件包。升级前建议：
+本项目软件包不在 OpenWrt 官方软件源中，因此需要把「保留配置」和「保留软件包」分开理解：
+
+- 普通 `sysupgrade` 默认不会保留手工安装的软件包。
+- Attended Sysupgrade（值守式升级）和 `owut` 也不能从 OpenWrt 官方源重装本项目的 Release 包。保留包列表包含无法取得的软件包时，镜像构建可能停止；如果最终安装的升级镜像没有包含 Rule-Bot Client，核心程序、procd 服务和 LuCI 页面都会消失。
+- 选择保留设置且 sysupgrade 保留清单完整时，UCI 配置、默认 `/etc/rule-bot-client/data/` 中的持久化数据和恢复脚本可以继续保留。`/tmp` 中的临时数据不会保留；外部存储的数据由对应挂载独立保存。
+
+OpenWrt 对普通升级、Attended Sysupgrade 和 `owut` 的行为说明见[保留软件包](https://openwrt.org/docs/guide-user/installation/sysupgrade.packages)和 [`owut` 使用指南](https://openwrt.org/docs/guide-user/installation/sysupgrade.owut)。
+
+因此，完成固件升级后应分别检查软件包和配置，不能只凭配置仍在就判断插件可用。升级前建议：
 
 1. 在「备份与恢复」页面导出备份。
 2. 确认页面显示 sysupgrade 保留清单完整。
 3. 完成固件升级。
-4. 重新下载 `releases/latest` 中的统一安装脚本并执行，或使用 `/etc/rule-bot-client/recover.sh` 按指定包 URL 和 SHA-256 恢复软件包。
+4. 检查 Rule-Bot Client 软件包是否存在；如果已经丢失，重新下载 `releases/latest` 中的统一安装脚本并执行，或使用 `/etc/rule-bot-client/recover.sh` 按指定包 URL 和 SHA-256 恢复软件包。
 5. 返回「概览」和「本地结果」验证服务、连接与数据。
 
 恢复脚本不会自动运行。

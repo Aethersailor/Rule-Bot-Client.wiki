@@ -2,7 +2,11 @@
 
 [Wiki 首页](Home) · [OpenWrt 使用指南](OpenWrt-使用指南) · [配置说明](配置说明) · [故障排查](故障排查) · [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
 
-Linux 用户可以选择 Debian 软件包、Docker Compose 或原生二进制。三种方式都使用 JSON 配置文件；只有 OpenWrt 软件包提供 LuCI Web 界面。
+Linux 用户可以选择 Debian 软件包、Docker Compose 或原生二进制。三种方式互为替代方案，只需选择一种；它们都使用 JSON 配置文件，只有 OpenWrt 软件包提供 LuCI Web 界面。
+
+> **部署建议：** 同一套网络通常只需部署一个 Rule-Bot Client，不要再在 OpenWrt 上重复安装。只要这台 Linux 设备能够访问各个 Controller，就可以在同一份配置的 `instances` 中添加多个 Mihomo、OpenClash 或 Nikki 实例。只有网络相互隔离、单一部署位置无法访问全部 Controller 时，才需要多个客户端。
+
+有合适的常驻 Linux、NAS 或其他 Docker 设备时，优先使用本页方案。OpenWrt 软件包不属于 OpenWrt 官方软件源，固件升级后可能需要重新安装；因此 OpenWrt 更适合作为只有路由器可用时的部署方式。
 
 ## 选择部署方式
 
