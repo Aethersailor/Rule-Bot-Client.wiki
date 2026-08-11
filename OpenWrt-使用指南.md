@@ -1,6 +1,6 @@
-# OpenWrt 使用指南
+# 📡 OpenWrt 使用指南
 
-[Wiki 首页](Home) · [Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
+> 🧭 **页面导航：** [Wiki 首页](Home) · [Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
 
 OpenWrt 软件包包含 Rule-Bot Client 程序、后台服务、配置和 LuCI 管理页面。LuCI 是 OpenWrt 的 Web 管理界面。本页适用于只有 OpenWrt 设备适合长期运行客户端的用户。
 
@@ -8,8 +8,12 @@ OpenWrt 软件包包含 Rule-Bot Client 程序、后台服务、配置和 LuCI �
 
 Rule-Bot 是可选的配套服务，用来进一步检查域名是否需要补充规则。首次使用可以保持关闭，本地收集不依赖 Rule-Bot。
 
+> 📌 **本页导航：** [支持范围](#支持范围) · [安装](#安装正式版本) · [首次配置](#首次配置) · [备份与升级](#备份与固件升级) · [更新客户端](#更新-rule-bot-client) · [卸载](#卸载)
+
+> [!IMPORTANT]
 > **部署选择：** 同一套网络通常只需部署一个 Rule-Bot Client。一个 OpenWrt 客户端可以同时连接本机或其他设备上的多个 Mihomo 控制接口，不需要在每台路由器和 Linux 主机上重复安装。只有网络相互隔离、单一部署位置无法访问全部控制接口时，才需要多个客户端。
 
+> [!WARNING]
 > **固件升级提醒：** 本项目的 OpenWrt 包只通过 GitHub Releases 发布，不属于 OpenWrt 官方软件源。普通固件升级、Attended Sysupgrade（在线定制固件升级）或 `owut` 命令行升级工具，都不能保证保留或自动重装这个第三方包。
 >
 > 条件允许时，优先把客户端部署到常驻 Linux、NAS 或其他能够运行 Docker 的设备。只有 OpenWrt 是唯一合适的常驻设备时，再采用本页方案。
@@ -34,6 +38,7 @@ Rule-Bot 是可选的配套服务，用来进一步检查域名是否需要补�
 
 不知道 Mihomo 控制接口是什么，或不知道地址和密钥在哪里时，先阅读[配置说明：Mihomo 控制接口是什么](配置说明#Mihomo-控制接口是什么)。OpenClash 和 Nikki 用户通常可以使用自动发现，不需要手工填写地址。
 
+> [!CAUTION]
 > **隐私提醒：** 软件包安装后会启用后台服务并尝试启动。默认工作模式是「仅本地收集」，并默认启用 OpenClash 自动发现。如果 OpenClash 正在运行且配置有效，客户端可能立即开始把新域名写入路由器。Rule-Bot 发送功能默认关闭，不会自动把域名发送到外部。
 
 ## 安装正式版本

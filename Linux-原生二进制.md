@@ -1,11 +1,14 @@
-# Linux 原生二进制
+# 🧰 Linux 原生二进制
 
-[Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [下载最新版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
+> 🧭 **页面导航：** [Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [下载最新版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
 
 本页适合无法使用 Debian 软件包或 Docker、并且熟悉 Linux 用户和服务管理的用户。Debian、Ubuntu 等系统优先使用 [Debian 软件包](Debian-软件包)，步骤更少。
 
 原生安装没有图形管理页面。你需要编辑 JSON 配置文件，并使用 systemd 将程序作为后台服务运行。systemd 是多数 Linux 发行版用于管理开机启动和后台服务的组件。
 
+> 📌 **本页导航：** [下载与校验](#下载并校验文件) · [安装配置](#安装程序和配置) · [创建服务](#创建后台服务) · [更新](#更新) · [卸载](#停用或卸载)
+
+> [!IMPORTANT]
 > 同一套网络通常只需部署一个 Rule-Bot Client。只要这台设备能够访问多个 Mihomo 控制接口，就能在一份配置中添加多个监听目标；不要再在 OpenWrt 上重复安装。
 
 ## 下载并校验文件

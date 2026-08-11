@@ -1,10 +1,12 @@
-# 使用 Docker Compose
+# 🐳 使用 Docker Compose
 
-[Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [Wiki 首页](Home)
+> 🧭 **页面导航：** [Linux 部署方式](Linux-与-Docker) · [配置说明](配置说明) · [故障排查](故障排查) · [Wiki 首页](Home)
 
 Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和目录挂载，然后通过 `docker compose` 命令统一启动、停止或更新容器。本页提供完整示例，不需要自行编写 Compose 文件。
 
 正式镜像只发布 `linux/amd64` 和 `linux/arm64`。开始前，准备 Mihomo 控制接口地址和可选密钥，并把 Mihomo 日志级别设为 `info` 或更详细。不了解这些信息时，先阅读[配置说明：Mihomo 控制接口是什么](配置说明#Mihomo-控制接口是什么)。
+
+> 📌 **本页导航：** [使用条件](#使用条件和权限) · [准备文件](#1-准备目录和同版本文件) · [编辑配置](#2-编辑配置) · [启动验证](#3-检查并启动) · [更新](#4-更新) · [卸载](#停用或卸载容器)
 
 ## 使用条件和权限
 
@@ -16,8 +18,10 @@ Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和�
 
 使用宿主机网络后，容器可以直接连接只监听在宿主机 `127.0.0.1:9090` 的 Mihomo。Rule-Bot Client 本身不对外监听端口。
 
-以下 `docker compose` 命令需要由有权使用 Docker 后台服务的账户执行。否则，应按本机 Docker 的安装方式在命令前使用 `sudo`。不要为了运行这些命令而随意放宽 Docker socket 权限。能够控制 Docker 后台服务，通常也意味着能够取得主机上的高权限。
+> [!WARNING]
+> 以下 `docker compose` 命令需要由有权使用 Docker 后台服务的账户执行。否则，应按本机 Docker 的安装方式在命令前使用 `sudo`。不要为了运行这些命令而随意放宽 Docker socket 权限。能够控制 Docker 后台服务，通常也意味着能够取得主机上的高权限。
 
+> [!NOTE]
 > **进阶环境提醒：** Rootless Docker、启用 `userns-remap`，或者启用 SELinux 强制策略的主机，需要按实际环境调整用户和组编号映射，或调整目录挂载标签。不能直接照用下面的权限值。
 
 ## 1. 准备目录和同版本文件
