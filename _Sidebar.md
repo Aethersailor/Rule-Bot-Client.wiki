@@ -4,10 +4,13 @@
 
 ### 安装与使用
 
+- [Linux 部署方式](Linux-与-Docker)
+  - [Debian 软件包](Debian-软件包)
+  - [Docker Compose](Docker-Compose)
+  - [Linux 原生二进制](Linux-原生二进制)
 - [OpenWrt 使用指南](OpenWrt-使用指南)
-- [Linux 与 Docker](Linux-与-Docker)
 
-### 配置与排障
+### 配置与故障排查
 
 - [配置说明](配置说明)
 - [故障排查](故障排查)
