@@ -49,6 +49,10 @@ Rule-Bot 默认关闭。Rule-Bot 收到域名后仍会检查已有规则、GeoSi
 > [!CAUTION]
 > **隐私提醒：** Rule-Bot Client 可能观察设备或整个网络访问的域名。OpenWrt 软件包安装后会启用后台服务，并可能通过 OpenClash 立即开始本地收集。安装前必须确认有权收集这些数据。
 
+## 📄 开源许可
+
+本 Wiki 内容与 Rule-Bot Client 项目均采用 [[GNU Affero General Public License v3.0|LICENSE]]。
+
 ---
 
 ⬇️ [下载最新版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest) · 📘 [项目 README](https://github.com/Aethersailor/Rule-Bot-Client) · 💬 [问题反馈](https://github.com/Aethersailor/Rule-Bot-Client/issues)

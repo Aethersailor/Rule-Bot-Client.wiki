@@ -20,5 +20,6 @@
 - ⬇️ [下载最新版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
 - 🔐 [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
 - 🛡️ [安全策略](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/SECURITY.md)
+- 📄 [[开源许可|LICENSE]]
 - 📘 [项目 README](https://github.com/Aethersailor/Rule-Bot-Client)
 - 💬 [问题反馈](https://github.com/Aethersailor/Rule-Bot-Client/issues)
