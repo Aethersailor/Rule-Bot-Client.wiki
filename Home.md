@@ -33,6 +33,7 @@ Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则�
 | 🐧 在 Debian、Ubuntu、NAS 或 Docker 上部署 | [Linux 部署方式](Linux-与-Docker) |
 | 📡 只有 OpenWrt 设备，需要使用 Web 界面 | [OpenWrt 使用指南](OpenWrt-使用指南) |
 | ⚙️ 查找控制接口地址，或了解配置文件中的字段 | [配置说明](配置说明) |
+| 🔗 申请 Token，并接入项目配套的公共 Rule-Bot | [接入公共 Rule-Bot](接入公共-Rule-Bot) |
 | 🩺 排查无法启动、无法连接或没有结果 | [故障排查](故障排查) |
 | 🔐 了解本地保存、发送到外部的数据和用户控制 | [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md) |
 
@@ -42,7 +43,7 @@ Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则�
 1. 安装客户端，只选择一种部署方式。
 2. 连接 Mihomo 控制接口。OpenWrt 可以自动发现本机的 OpenClash 或 Nikki；其他方式需要填写控制接口地址和密钥。
 3. 先使用「仅本地收集」。访问一个此前未收集、最终由 `MATCH` 处理的域名，然后确认本地域名清单出现结果。
-4. 只有需要自动补充直连规则时，才填写 Rule-Bot 提交地址和访问令牌。
+4. 只有需要自动补充直连规则时，才按照[公共 Rule-Bot 接入流程](接入公共-Rule-Bot)申请 Token，并填写完整提交地址和访问令牌。
 
 Rule-Bot 默认关闭。Rule-Bot 收到域名后仍会检查已有规则、GeoSite 域名库和服务端策略，因此不是每个域名都会写入 GitHub。
 
