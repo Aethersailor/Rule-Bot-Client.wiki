@@ -6,7 +6,7 @@ Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和�
 
 正式镜像只发布 `linux/amd64` 和 `linux/arm64`。开始前，准备 Mihomo 控制接口地址和可选密钥，并把 Mihomo 日志级别设为 `info` 或更详细。不了解这些信息时，先阅读[配置说明：Mihomo 控制接口是什么](配置说明#Mihomo-控制接口是什么)。
 
-> 📌 **本页导航：** [使用条件](#使用条件和权限) · [准备文件](#1-准备目录和同版本文件) · [编辑配置](#2-编辑配置) · [启动验证](#3-检查并启动) · [更新](#4-更新) · [卸载](#停用或卸载容器)
+> 📌 **本页导航：** [使用条件](#使用条件和权限) · [准备文件](#1-准备目录和文件) · [编辑配置](#2-编辑配置) · [启动验证](#3-检查并启动) · [更新](#4-更新) · [卸载](#停用或卸载容器)
 
 ## 使用条件和权限
 
@@ -24,13 +24,12 @@ Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和�
 > [!NOTE]
 > **进阶环境提醒：** Rootless Docker、启用 `userns-remap`，或者启用 SELinux 强制策略的主机，需要按实际环境调整用户和组编号映射，或调整目录挂载标签。不能直接照用下面的权限值。
 
-## 1. 准备目录和同版本文件
+## 1. 准备目录和文件
 
-以下命令把配置示例、Compose 文件和容器镜像固定到同一个正式版本 `v0.2.1`，避免不同版本的文件混用。执行前，对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)确认版本；发布新版本后，应把下方变量改为页面显示的版本。
+以下命令从当前正式版本 `v0.3.1` 取得配置示例和 Compose 文件。Compose 使用 `latest` 镜像，适合跟随最新稳定版；开始前仍应对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
 
 ```sh
-release='v0.2.1'
-image_version=${release#v}
+release='v0.3.1'
 
 sudo install -d -m 0755 /opt/rule-bot-client
 sudo install -d -o 10001 -g 10001 -m 0750 /opt/rule-bot-client/data
@@ -45,7 +44,6 @@ rm /tmp/rule-bot-client-config.json
 curl -fsSL \
   "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/compose.yaml" \
   -o /tmp/rule-bot-client-compose.yaml
-sed -i "s#:latest\$#:${image_version}#" /tmp/rule-bot-client-compose.yaml
 sudo install -m 0644 \
   /tmp/rule-bot-client-compose.yaml /opt/rule-bot-client/compose.yaml
 rm /tmp/rule-bot-client-compose.yaml
@@ -90,53 +88,56 @@ sudo cat /opt/rule-bot-client/data/domains.txt
 
 ## 4. 更新
 
-将 `release` 改成目标正式版本，并保留开头的 `v`。先下载同一版本的新 Compose 文件和配置示例。配置示例只用于查看新增或变化的字段，不要覆盖包含真实密钥和访问令牌的现有配置。
+### 手工更新
 
-```sh
-release='v0.2.1'
-image_version=${release#v}
-
-curl -fsSL \
-  "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/compose.yaml" \
-  -o /tmp/rule-bot-client-compose.yaml
-sed -i "s#:latest\$#:${image_version}#" /tmp/rule-bot-client-compose.yaml
-curl -fsSL \
-  "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/deploy/docker/config.json" \
-  -o /tmp/rule-bot-client-config.example.json
-
-cat /tmp/rule-bot-client-config.example.json
-sudo install -m 0644 \
-  /tmp/rule-bot-client-compose.yaml /opt/rule-bot-client/compose.yaml.next
-rm /tmp/rule-bot-client-compose.yaml /tmp/rule-bot-client-config.example.json
-```
-
-根据目标版本的说明修改现有 `config.json`，并把自定义环境变量、Rootless、`userns-remap` 或 SELinux 设置合并到 `compose.yaml.next`。
-
-先用新 Compose 文件检查现有配置。检查失败时，不要替换当前正在使用的 Compose 文件：
-
-```sh
-sudo editor /opt/rule-bot-client/config.json
-sudo editor /opt/rule-bot-client/compose.yaml.next
-cd /opt/rule-bot-client
-docker compose -f compose.yaml.next config --quiet
-docker compose -f compose.yaml.next pull
-docker compose -f compose.yaml.next run --rm \
-  rule-bot-client --config /data/config.json --check
-```
-
-以上检查都成功后，再切换到新 Compose 文件并更新容器：
+先拉取最新稳定镜像并检查配置，再重建容器：
 
 ```sh
 cd /opt/rule-bot-client
-sudo install -m 0644 compose.yaml.next compose.yaml
-sudo rm compose.yaml.next
+docker compose config --quiet
 docker compose pull
+docker compose run --rm rule-bot-client --config /data/config.json --check
 docker compose up -d
 docker compose ps
 docker compose logs --tail=100
 ```
 
-更新后，确认日志出现 `instance=... connected`，并再次检查本地域名清单。现有 `config.json` 和数据目录不会被上述步骤覆盖。
+更新后确认日志出现 `instance=... connected`，并再次检查本地域名清单。现有 `config.json` 和数据目录不会被覆盖。
+
+### 使用 Watchtower 自动更新
+
+需要无人值守更新时，建议部署 [nicholas-fedor/watchtower](https://github.com/nicholas-fedor/watchtower)。它适合家庭服务器、NAS 和本地环境。Rule-Bot Client 的镜像必须保持为 `ghcr.io/aethersailor/rule-bot-client:latest`；固定版本标签不会自动前移。
+
+在 `/opt/rule-bot-client/compose.watchtower.yaml` 中保存：
+
+```yaml
+services:
+  rule-bot-client:
+    labels:
+      - com.centurylinklabs.watchtower.enable=true
+
+  watchtower:
+    image: nickfedor/watchtower:latest
+    container_name: watchtower
+    restart: unless-stopped
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 3600 --cleanup --label-enable
+```
+
+启动并检查：
+
+```sh
+cd /opt/rule-bot-client
+docker compose -f compose.yaml -f compose.watchtower.yaml up -d
+docker compose -f compose.yaml -f compose.watchtower.yaml ps
+docker compose -f compose.yaml -f compose.watchtower.yaml logs --tail=100 watchtower
+```
+
+Watchtower 每小时检查一次，并且只处理明确带有启用标签的 Rule-Bot Client；主机上的其他容器不会被纳入。发现新镜像后，它会重新创建容器并清理旧镜像。挂载的配置和数据目录不受影响。更新后仍应检查 Rule-Bot Client 日志中的 `instance=... connected` 和本地域名清单。
+
+> [!WARNING]
+> `/var/run/docker.sock` 允许容器控制 Docker，通常等同于主机高权限。不要把 Watchtower 暴露到公网，也不要在不信任的主机或商业生产环境中照搬此方案。
 
 ## 查看版本
 

@@ -80,7 +80,7 @@ Token 申请和管理必须在私聊中完成，不要在交流群中发送 Toke
 
 页面重新加载后，Token 输入框不会显示原值；页面提示已经配置 Token 即表示凭据已保存。不要为了确认而反复重新粘贴或重新签发。
 
-### Linux 或 Docker Compose
+### Linux、Windows 或 Docker Compose
 
 编辑当前正在使用的 `config.json`，把现有 `rule_bot` 部分改为以下结构。不要覆盖已有的 `instances`、`output` 和其他配置：
 
@@ -119,6 +119,14 @@ docker compose restart rule-bot-client
 docker compose logs --tail=100
 ```
 
+Windows 便携版：
+
+```powershell
+.\rule-bot-client.exe --config .\config.json --check
+```
+
+检查成功后，结束正在运行的旧进程，再重新执行 `rule-bot-client.exe`；如果使用任务计划程序或其他启动方式，应通过原方式重新启动。
+
 看到 `configuration is valid` 只表示配置、凭据格式和文件权限通过检查，不表示客户端已经连接 Mihomo，也不表示公共 Rule-Bot 已经收到域名。
 
 ## 6. 验证接入结果
@@ -128,7 +136,7 @@ docker compose logs --tail=100
 1. 确认后台服务仍在运行。
 2. 确认 Mihomo 监听目标仍然显示已连接。
 3. 等待一个新的、最终由 `MATCH` 处理且未被本地排除的域名进入本地清单。
-4. 查看「日志与诊断」、systemd 日志或 Docker 日志中的 Rule-Bot 处理结果。
+4. 查看「日志与诊断」、当前 Windows 窗口、systemd 日志或 Docker 日志中的 Rule-Bot 处理结果。
 
 以下结果表示当前域名已经处理完成，不需要重试：
 

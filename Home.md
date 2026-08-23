@@ -2,7 +2,7 @@
 
 Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则、最终由兜底规则处理的域名，并保存为本地清单。需要时，还可以把域名发送给 [Rule-Bot](https://github.com/Aethersailor/Rule-Bot) 做进一步检查。
 
-本 Wiki 面向安装和使用 Rule-Bot Client 的用户。文中的安装示例已按当前正式版本 `v0.2.1` 核对；开始安装前，仍应查看[最新正式版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
+本 Wiki 面向安装和使用 Rule-Bot Client 的用户。文中的安装示例已按当前正式版本 `v0.3.1` 核对；开始安装前，仍应查看[最新正式版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
 
 [![最新版本](https://img.shields.io/github/v/release/Aethersailor/Rule-Bot-Client?display_name=tag&sort=semver&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
 [![CI 状态](https://img.shields.io/github/actions/workflow/status/Aethersailor/Rule-Bot-Client/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/actions/workflows/ci.yml)
@@ -36,7 +36,7 @@ Rule-Bot Client 可以独立完成本地收集。只有需要对应能力时，�
 
 同一套网络通常只需部署一个 Rule-Bot Client。只要部署位置能够访问各个 Mihomo 控制接口，一个客户端就能同时采集多个正在运行的 Mihomo 内核；不需要在 OpenWrt 和 Linux 上各安装一份。
 
-有常驻 Linux、NAS 或其他能够运行 Docker 的设备时，优先部署在那里。只有 OpenWrt 是唯一合适的常驻设备时，才建议使用 OpenWrt 软件包。仅当网络相互隔离，没有任何一个部署位置能够访问全部控制接口时，才需要多个客户端。
+有常驻 Linux、NAS、Windows 或其他能够运行 Docker 的设备时，优先部署在那里。只有 OpenWrt 是唯一合适的常驻设备时，才建议使用 OpenWrt 软件包。仅当网络相互隔离，没有任何一个部署位置能够访问全部控制接口时，才需要多个客户端。
 
 <a id="从这里开始"></a>
 ## 🚀 从这里开始
@@ -44,6 +44,7 @@ Rule-Bot Client 可以独立完成本地收集。只有需要对应能力时，�
 | 需要做什么 | 文档 |
 | --- | --- |
 | 🐧 在 Debian、Ubuntu、NAS 或 Docker 上部署 | [Linux 部署方式](Linux-与-Docker) |
+| 🪟 在 Windows 上直接解压运行 | [Windows 便携版](Windows-便携版) |
 | 📡 只有 OpenWrt 设备，需要使用 Web 界面 | [OpenWrt 使用指南](OpenWrt-使用指南) |
 | ⚙️ 查找控制接口地址，或了解配置文件中的字段 | [配置说明](配置说明) |
 | 🔗 申请 Token，并接入项目配套的公共 Rule-Bot | [接入公共 Rule-Bot](接入公共-Rule-Bot) |

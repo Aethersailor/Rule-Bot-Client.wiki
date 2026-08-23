@@ -8,6 +8,7 @@
   - 📦 [Debian 软件包](Debian-软件包)
   - 🐳 [Docker Compose](Docker-Compose)
   - 🧰 [Linux 原生二进制](Linux-原生二进制)
+- 🪟 [Windows 便携版](Windows-便携版)
 - 📡 [OpenWrt 使用指南](OpenWrt-使用指南)
 
 ### 🧰 配置与故障排查

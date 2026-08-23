@@ -16,7 +16,7 @@
 从 [Releases](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest) 下载与系统架构匹配的 `tar.gz` 和同一版本的 `checksums.txt`。以下示例使用 RISC-V 64 位压缩包；请把 `archive` 改成实际下载的精确文件名：
 
 ```sh
-archive='rule-bot-client_v0.2.1_linux_riscv64.tar.gz'
+archive='rule-bot-client_v0.3.1_linux_riscv64.tar.gz'
 package=${archive%.tar.gz}
 awk -v file="./$archive" '$2 == file { print }' checksums.txt | sha256sum -c -
 tar -xzf "$archive"
@@ -70,15 +70,12 @@ sudo chmod 0640 /etc/rule-bot-client/config.json
 
 ### 2. 安装 systemd 服务文件
 
-将 `release` 改成准备安装的版本。服务文件和程序必须来自同一版本：
+压缩包中的 `systemd` 目录包含主服务和每日更新定时器。将它们安装到系统服务目录：
 
 ```sh
-release='v0.2.1'
-curl -fsSL \
-  "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/deploy/systemd/rule-bot-client.service" \
-  -o /tmp/rule-bot-client.service
-sudo install -m 0644 /tmp/rule-bot-client.service /etc/systemd/system/rule-bot-client.service
-rm /tmp/rule-bot-client.service
+sudo install -m 0644 systemd/rule-bot-client.service /etc/systemd/system/
+sudo install -m 0644 systemd/rule-bot-client-update.service /etc/systemd/system/
+sudo install -m 0644 systemd/rule-bot-client-update.timer /etc/systemd/system/
 ```
 
 项目提供的服务文件固定使用以下路径：
@@ -111,6 +108,7 @@ sudo -u rule-bot-client \
 ```sh
 sudo systemctl daemon-reload
 sudo systemctl enable --now rule-bot-client
+sudo systemctl enable --now rule-bot-client-update.timer
 sudo systemctl status rule-bot-client --no-pager
 ```
 
@@ -124,26 +122,30 @@ sudo cat /var/lib/rule-bot-client/domains.txt
 
 ## 更新
 
-从新版本的 Release 下载、校验并解压文件，不要覆盖现有配置。进入新解压目录后，先把候选程序安装到临时路径，再以服务用户检查：
+更新定时器每天在随机延迟内检查一次 GitHub 最新稳定版。它只下载与当前系统和架构匹配的压缩包，核对大小和 SHA-256，再检查新版身份及现有配置。验证成功后才原子替换程序；服务原本正在运行时才会重启并检查状态，失败则恢复原程序。
+
+查看定时器和最近一次更新日志：
 
 ```sh
-sudo install -m 0755 rule-bot-client /usr/bin/rule-bot-client.new
-sudo -u rule-bot-client \
-  /usr/bin/rule-bot-client.new --config /etc/rule-bot-client/config.json --check
+systemctl status rule-bot-client-update.timer --no-pager
+systemctl list-timers rule-bot-client-update.timer
+sudo journalctl -u rule-bot-client-update.service -n 100 --no-pager
 ```
 
-只有检查成功后才替换并重启：
+立即检查或安装最新稳定版：
 
 ```sh
-sudo systemctl stop rule-bot-client
-sudo mv /usr/bin/rule-bot-client.new /usr/bin/rule-bot-client
-sudo systemctl start rule-bot-client
-sudo systemctl status rule-bot-client --no-pager
+sudo /usr/bin/rule-bot-client --config /etc/rule-bot-client/config.json --update-check
+sudo /usr/bin/rule-bot-client --config /etc/rule-bot-client/config.json --update-apply
 ```
 
-候选检查失败不会影响当前服务，可以删除 `/usr/bin/rule-bot-client.new` 后继续排查。保留上一版本压缩包，便于必要时按相同步骤换回旧程序。
+配置和 `/var/lib/rule-bot-client` 中的数据不会被覆盖。网络、下载或候选检查失败不会中断当前服务。
 
-如果目标版本同时更新了 systemd 服务文件，应下载同一标签下的新文件、审阅差异，并在替换后运行 `sudo systemctl daemon-reload`。使用环境变量凭据时，还要确保检查命令获得与 systemd 服务相同的受限环境。
+不需要自动更新时，可以关闭定时器；手工更新命令仍可使用：
+
+```sh
+sudo systemctl disable --now rule-bot-client-update.timer
+```
 
 ## 查看版本
 
@@ -158,8 +160,10 @@ rule-bot-client --version
 以下命令移除程序和后台服务，但保留配置、域名数据和专用系统用户：
 
 ```sh
-sudo systemctl disable --now rule-bot-client
-sudo rm /etc/systemd/system/rule-bot-client.service
+sudo systemctl disable --now rule-bot-client rule-bot-client-update.timer
+sudo rm /etc/systemd/system/rule-bot-client.service \
+  /etc/systemd/system/rule-bot-client-update.service \
+  /etc/systemd/system/rule-bot-client-update.timer
 sudo rm /usr/bin/rule-bot-client
 sudo systemctl daemon-reload
 ```

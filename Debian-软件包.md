@@ -15,7 +15,7 @@
 以下示例使用当前 `amd64` 软件包；其他架构需要替换为页面中显示的精确文件名：
 
 ```sh
-package='rule-bot-client_0.2.1_amd64.deb'
+package='rule-bot-client_0.3.1_amd64.deb'
 awk -v file="./$package" '$2 == file { print }' checksums.txt | sha256sum -c -
 ```
 
@@ -62,21 +62,36 @@ sudo cat /var/lib/rule-bot-client/domains.txt
 
 ## 4. 更新
 
-下载并校验新版本 `.deb` 后，再次安装新文件：
+安装软件包时会同时启用每日更新定时器。它每天在随机延迟内检查一次 GitHub 最新稳定版，只下载与当前架构匹配的 `.deb`。下载后会核对大小和 SHA-256，检查新版身份及现有配置，再通过 APT 安装；服务原本正在运行时才会重启并检查状态。
+
+查看定时器和最近一次更新日志：
 
 ```sh
-sudo apt install ./新版本文件名.deb
+systemctl status rule-bot-client-update.timer --no-pager
+systemctl list-timers rule-bot-client-update.timer
+sudo journalctl -u rule-bot-client-update.service -n 100 --no-pager
 ```
 
-配置文件属于软件包保留配置。如果软件包管理器提示配置差异，先查看差异，再决定保留现有配置还是使用新版示例。
-
-当前 Debian 软件包不会在更新后自动重启已经运行的服务。安装完成后，检查配置并手工重启：
+立即执行一次自动更新：
 
 ```sh
-sudo -u rule-bot-client \
-  /usr/bin/rule-bot-client --config /etc/rule-bot-client/config.json --check
-sudo systemctl restart rule-bot-client
-sudo systemctl status rule-bot-client --no-pager
+sudo systemctl start rule-bot-client-update.service
+sudo journalctl -u rule-bot-client-update.service -n 100 --no-pager
+```
+
+也可以直接使用程序检查或安装：
+
+```sh
+sudo /usr/bin/rule-bot-client --config /etc/rule-bot-client/config.json --update-check
+sudo /usr/bin/rule-bot-client --config /etc/rule-bot-client/config.json --update-apply
+```
+
+配置文件和 `/var/lib/rule-bot-client` 中的数据不会被覆盖。候选检查失败时不会安装；安装或重启检查失败时会尝试换回当前稳定版软件包。网络暂时不可用只会让本次更新失败，不影响正在运行的客户端。
+
+不需要自动更新时，可以关闭定时器；手工更新命令仍可使用：
+
+```sh
+sudo systemctl disable --now rule-bot-client-update.timer
 ```
 
 ## 查看版本
