@@ -2,7 +2,7 @@
 
 Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则、最终由兜底规则处理的域名，并保存为本地清单。需要时，还可以把域名发送给 [Rule-Bot](https://github.com/Aethersailor/Rule-Bot) 做进一步检查。
 
-本 Wiki 面向安装和使用 Rule-Bot Client 的用户，内容以最新正式版本为准。
+本 Wiki 面向安装和使用 Rule-Bot Client 的用户。文中的安装示例已按当前正式版本 `v0.2.1` 核对；开始安装前，仍应查看[最新正式版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
 
 [![最新版本](https://img.shields.io/github/v/release/Aethersailor/Rule-Bot-Client?display_name=tag&sort=semver&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
 [![CI 状态](https://img.shields.io/github/actions/workflow/status/Aethersailor/Rule-Bot-Client/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/actions/workflows/ci.yml)
@@ -17,6 +17,19 @@ Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则�
 | 🎯 `MATCH` | Mihomo 规则列表末尾的兜底规则；连接没有命中前面的规则时，才会由它处理 |
 | 🔗 Mihomo 控制接口 | Mihomo 自带的 HTTP 管理接口，配置项通常叫 `external-controller`；Rule-Bot Client 通过它读取日志和当前连接，不需要再安装其他程序。英文资料和部分界面也称它为 Controller |
 | 🤖 Rule-Bot | 可选的配套服务，用来检查域名是否需要补充规则；本地收集不依赖它 |
+
+<a id="项目关系"></a>
+## 🔗 项目关系
+
+Rule-Bot Client 可以独立完成本地收集。只有需要对应能力时，才使用其他项目：
+
+| 项目 | 在流程中的作用 |
+| --- | --- |
+| [Rule-Bot](https://github.com/Aethersailor/Rule-Bot) | 可选服务端；检查候选域名并写入目标 GitHub 规则仓库 |
+| [Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) | 项目公共 Rule-Bot 的公开目标规则仓库 |
+| [SubConverter-Extended](https://github.com/Aethersailor/SubConverter-Extended) | 可选订阅转换后端；与本地收集和发送没有直接依赖 |
+
+公共服务中的数据流为：`Mihomo 的 MATCH 连接` → `本地收集` → `用户主动启用发送` → `Rule-Bot` → `Custom_OpenClash_Rules`。
 
 <a id="先选择一个部署位置"></a>
 ## 🎯 先选择一个部署位置
@@ -35,7 +48,7 @@ Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则�
 | ⚙️ 查找控制接口地址，或了解配置文件中的字段 | [配置说明](配置说明) |
 | 🔗 申请 Token，并接入项目配套的公共 Rule-Bot | [接入公共 Rule-Bot](接入公共-Rule-Bot) |
 | 🩺 排查无法启动、无法连接或没有结果 | [故障排查](故障排查) |
-| 🔐 了解本地保存、发送到外部的数据和用户控制 | [隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md) |
+| 🔐 了解本地保存、发送到外部的数据和用户控制 | [客户端隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md) · [Rule-Bot 隐私说明](https://github.com/Aethersailor/Rule-Bot/blob/master/PRIVACY.md) |
 
 <a id="第一次使用的推荐顺序"></a>
 ## ✅ 第一次使用的推荐顺序

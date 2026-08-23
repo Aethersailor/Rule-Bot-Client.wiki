@@ -74,10 +74,10 @@ OpenWrt 25.12 的 APK 尚未使用软件源密钥签名，因此手工安装本�
 
 ```sh
 # OpenWrt 24.10（示例为 x86_64）
-opkg install ./luci-app-rule-bot-client_0.2.0-r1_x86_64.ipk
+opkg install ./luci-app-rule-bot-client_0.2.1-r1_x86_64.ipk
 
 # OpenWrt 25.12（示例为 x86_64）
-apk add --allow-untrusted ./luci-app-rule-bot-client-0.2.0-r1_x86_64.apk
+apk add --allow-untrusted ./luci-app-rule-bot-client-0.2.1-r1_x86_64.apk
 ```
 
 不要跨 OpenWrt 系列或设备架构安装。离线安装还要求路由器已经具备软件包声明的依赖；缺少 `ca-bundle`、`rpcd`、`ucode`、`ucode-mod-fs` 或 `luci-base` 时，需要同时准备当前 OpenWrt 版本的依赖包。普通用户优先使用统一安装脚本，它会自动完成版本和架构检查。

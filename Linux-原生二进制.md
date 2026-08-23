@@ -16,7 +16,7 @@
 从 [Releases](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest) 下载与系统架构匹配的 `tar.gz` 和同一版本的 `checksums.txt`。以下示例使用 RISC-V 64 位压缩包；请把 `archive` 改成实际下载的精确文件名：
 
 ```sh
-archive='rule-bot-client_v0.2.0_linux_riscv64.tar.gz'
+archive='rule-bot-client_v0.2.1_linux_riscv64.tar.gz'
 package=${archive%.tar.gz}
 awk -v file="./$archive" '$2 == file { print }' checksums.txt | sha256sum -c -
 tar -xzf "$archive"
@@ -73,7 +73,7 @@ sudo chmod 0640 /etc/rule-bot-client/config.json
 将 `release` 改成准备安装的版本。服务文件和程序必须来自同一版本：
 
 ```sh
-release='v0.2.0'
+release='v0.2.1'
 curl -fsSL \
   "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/deploy/systemd/rule-bot-client.service" \
   -o /tmp/rule-bot-client.service

@@ -2,7 +2,9 @@
 
 > 🧭 **页面导航：** [Wiki 首页](Home) · [配置说明](配置说明) · [OpenWrt 使用指南](OpenWrt-使用指南) · [Linux 部署方式](Linux-与-Docker) · [故障排查](故障排查)
 
-本文以项目配套的公共 [Rule-Bot（@asailor_rulebot）](https://t.me/asailor_rulebot) 为例，说明从申请个人 Token 到确认 Rule-Bot 已经处理域名的完整流程。这个公共服务用于把通过检查的域名补充到 [Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules) 的公开直连规则。
+本文以项目配套的公共 [Rule-Bot（@asailor_rulebot）](https://t.me/asailor_rulebot) 为例，说明从申请个人 Token 到确认 Rule-Bot 已经处理域名的完整流程。这个公共服务用于把通过检查的域名补充到 [Custom_OpenClash_Rules 的 `rule/Custom_Direct.list`](https://github.com/Aethersailor/Custom_OpenClash_Rules/blob/main/rule/Custom_Direct.list)。仓库工作流随后生成供不同使用方式选择的派生规则；具体规则格式和使用方法以 Custom_OpenClash_Rules 文档为准。
+
+启用发送前，同时阅读 [Rule-Bot Client 隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)和 [Rule-Bot 服务端隐私说明](https://github.com/Aethersailor/Rule-Bot/blob/master/PRIVACY.md)。两份说明分别覆盖本地采集与发送、服务端检查与公开提交。
 
 > [!NOTE]
 > 只需要在本地保存域名时，不需要申请 Token。保持 Rule-Bot 关闭即可，本地收集不依赖公共服务。
@@ -156,4 +158,4 @@ docker compose logs --tail=100
 
 ---
 
-⚙️ [查看全部配置字段](配置说明#可选发送给-Rule-Bot) · 🩺 [排查发送失败](故障排查#Rule-Bot-一直重试) · 🔐 [阅读客户端隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md)
+⚙️ [查看全部配置字段](配置说明#可选发送给-Rule-Bot) · 🩺 [排查发送失败](故障排查#Rule-Bot-一直重试) · 🔐 [客户端隐私说明](https://github.com/Aethersailor/Rule-Bot-Client/blob/master/PRIVACY.md) · 🔐 [服务端隐私说明](https://github.com/Aethersailor/Rule-Bot/blob/master/PRIVACY.md)

@@ -26,10 +26,10 @@ Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和�
 
 ## 1. 准备目录和同版本文件
 
-以下命令把配置示例、Compose 文件和容器镜像固定到同一个正式版本 `v0.2.0`，避免不同版本的文件混用。执行前，对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)确认版本。
+以下命令把配置示例、Compose 文件和容器镜像固定到同一个正式版本 `v0.2.1`，避免不同版本的文件混用。执行前，对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)确认版本；发布新版本后，应把下方变量改为页面显示的版本。
 
 ```sh
-release='v0.2.0'
+release='v0.2.1'
 image_version=${release#v}
 
 sudo install -d -m 0755 /opt/rule-bot-client
@@ -93,7 +93,7 @@ sudo cat /opt/rule-bot-client/data/domains.txt
 将 `release` 改成目标正式版本，并保留开头的 `v`。先下载同一版本的新 Compose 文件和配置示例。配置示例只用于查看新增或变化的字段，不要覆盖包含真实密钥和访问令牌的现有配置。
 
 ```sh
-release='v0.2.0'
+release='v0.2.1'
 image_version=${release#v}
 
 curl -fsSL \

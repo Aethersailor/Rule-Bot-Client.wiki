@@ -16,6 +16,11 @@
 - 🔗 [接入公共 Rule-Bot](接入公共-Rule-Bot)
 - 🩺 [故障排查](故障排查)
 
+### 🔗 关联项目
+
+- 🤖 [Rule-Bot](https://github.com/Aethersailor/Rule-Bot)
+- 🗂️ [Custom_OpenClash_Rules](https://github.com/Aethersailor/Custom_OpenClash_Rules)
+
 ---
 
 - ⬇️ [下载最新版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
