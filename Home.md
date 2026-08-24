@@ -2,7 +2,7 @@
 
 Rule-Bot Client 读取 Mihomo 的连接信息，找出没有命中前面规则、最终由兜底规则处理的域名，并保存为本地清单。需要时，还可以把域名发送给 [Rule-Bot](https://github.com/Aethersailor/Rule-Bot) 做进一步检查。
 
-本 Wiki 面向安装和使用 Rule-Bot Client 的用户。文中的安装示例已按当前正式版本 `v0.3.1` 核对；开始安装前，仍应查看[最新正式版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
+本 Wiki 面向安装和使用 Rule-Bot Client 的用户。文中的安装示例已按当前正式版本 `v0.3.3` 核对；开始安装前，仍应查看[最新正式版本](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
 
 [![最新版本](https://img.shields.io/github/v/release/Aethersailor/Rule-Bot-Client?display_name=tag&sort=semver&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)
 [![CI 状态](https://img.shields.io/github/actions/workflow/status/Aethersailor/Rule-Bot-Client/ci.yml?branch=master&label=CI&style=flat-square)](https://github.com/Aethersailor/Rule-Bot-Client/actions/workflows/ci.yml)

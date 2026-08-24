@@ -26,10 +26,10 @@ Docker Compose 使用一个 `compose.yaml` 文件描述容器镜像、网络和�
 
 ## 1. 准备目录和文件
 
-以下命令从当前正式版本 `v0.3.1` 取得配置示例和 Compose 文件。Compose 使用 `latest` 镜像，适合跟随最新稳定版；开始前仍应对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
+以下命令从当前正式版本 `v0.3.3` 取得配置示例和 Compose 文件。Compose 使用 `latest` 镜像，适合跟随最新稳定版；开始前仍应对照[最新正式版本页面](https://github.com/Aethersailor/Rule-Bot-Client/releases/latest)。
 
 ```sh
-release='v0.3.1'
+release='v0.3.3'
 
 sudo install -d -m 0755 /opt/rule-bot-client
 sudo install -d -o 10001 -g 10001 -m 0750 /opt/rule-bot-client/data
@@ -42,7 +42,7 @@ sudo install -o root -g 10001 -m 0640 \
 rm /tmp/rule-bot-client-config.json
 
 curl -fsSL \
-  "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/compose.yaml" \
+  "https://raw.githubusercontent.com/Aethersailor/Rule-Bot-Client/$release/deploy/docker/compose.yaml" \
   -o /tmp/rule-bot-client-compose.yaml
 sudo install -m 0644 \
   /tmp/rule-bot-client-compose.yaml /opt/rule-bot-client/compose.yaml

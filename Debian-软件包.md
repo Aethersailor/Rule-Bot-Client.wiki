@@ -15,7 +15,7 @@
 以下示例使用当前 `amd64` 软件包；其他架构需要替换为页面中显示的精确文件名：
 
 ```sh
-package='rule-bot-client_0.3.1_amd64.deb'
+package='rule-bot-client_0.3.3_amd64.deb'
 awk -v file="./$package" '$2 == file { print }' checksums.txt | sha256sum -c -
 ```
 

@@ -18,7 +18,7 @@ Windows 便携版无需安装。程序、配置和数据都保存在解压目录
 可在 PowerShell 中校验下载文件。以下示例使用 AMD64 版本，请把文件名替换为实际下载的名称：
 
 ```powershell
-$archive = 'rule-bot-client_v0.3.1_windows_amd64.zip'
+$archive = 'rule-bot-client_v0.3.3_windows_amd64.zip'
 $expected = (Select-String -LiteralPath .\checksums.txt -Pattern "  \./$([regex]::Escape($archive))$").Line.Split()[0]
 $actual = (Get-FileHash -Algorithm SHA256 -LiteralPath ".\$archive").Hash.ToLowerInvariant()
 if (-not $expected -or $actual -ne $expected) { throw 'SHA-256 校验失败' }
