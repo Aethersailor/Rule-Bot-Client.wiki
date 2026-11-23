@@ -14,7 +14,7 @@
 
 ## 完整流程
 
-`确认本地收集正常` → `私聊公共 Rule-Bot` → `同意隐私说明` → `申请 Token 并通过群成员验证` → `保存完整提交地址和个人 Token` → `填写 Rule-Bot Client` → `启用并验证处理结果`
+`确认本地收集正常` → `私聊公共 Rule-Bot` → `同意隐私说明` → `申请 Token` → `保存完整提交地址和个人 Token` → `填写 Rule-Bot Client` → `启用并验证处理结果`
 
 ## 1. 先确认本地收集正常
 
@@ -49,10 +49,10 @@ Token 申请和管理必须在私聊中完成，不要在交流群中发送 Toke
 
 ## 4. 申请个人 Token
 
+公共实例支持在 Telegram 私聊中直接申请或重新签发个人 Token，无需入群。
+
 1. 返回「Rule-Bot Client Community 接入」页面。
 2. 选择「🔑 申请 Token」。
-3. 如果机器人提示尚未通过群成员验证，选择「📢 加入群组」，加入 [Custom OpenClash Rules 交流群](https://t.me/custom_openclash_rules_group)。
-4. 返回机器人，选择「✅ 已加入，重新验证」。验证成功后，重新进入「🔗 Rule-Bot Client」，再次选择「🔑 申请 Token」。
 
 机器人签发凭据后，会另外发送一条凭据消息，其中包含：
 
